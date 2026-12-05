@@ -1,6 +1,5 @@
 # PHQ interaction + boxplots
 # same sample/model as phq9_primary_analysis.R
-# (107 stays SciMem, other stress kept)
 
 library(dplyr)
 library(tidyr)
