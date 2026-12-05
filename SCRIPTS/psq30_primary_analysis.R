@@ -1,7 +1,7 @@
 # PSQ-30 mixed models (per-protocol + ITT)
 # lme: PSQ ~ condition * time + age + sex, random intercept
 # baseline only goes into the T2 ANCOVA
-# data: PROCESSED/DEMO/Demographics_master_96.csv
+# data file used: PROCESSED/DEMO/Demographics_master_96.csv
 # writes to PROCESSED/ANALYSIS/
 
 library(dplyr)
