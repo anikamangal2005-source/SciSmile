@@ -121,13 +121,8 @@ wide_pp <- raw %>%
   ) %>%
   prep_sample()
 
-wide_itt <- raw %>%
-  filter(Randomization == "Randomized") %>%
-  prep_sample()
 
 res_pp <- make_plots(wide_pp, suffix = "", sample_label = "Per-protocol")
-res_itt <- make_plots(wide_itt, suffix = "_itt", sample_label = "ITT")
 
 cat("Saved plots to:\n  ", out_dir, "\n", sep = "")
 cat("Per-protocol N =", res_pp$n, "\n")
-cat("ITT N =", res_itt$n, "\n")
