@@ -2,42 +2,57 @@
 
 ## Project Overview
 
-The SciSmile study investigated whether a smartphone-based smiling intervention could reduce perceived stress and depressive symptoms in adults with elevated stress. The study followed a four-week intervention design with three groups:
+The SciSmile study investigated whether a smartphone-based smiling intervention could reduce perceived stress and improve mood in adults with elevated stress. The study followed a four-week intervention design with three groups:
 
-SciSmile (SS): Smartphone-based smiling intervention.
+- **SciSmile (SS):** Smartphone-based smiling intervention.
+- **SciMem (SM):** Memory-game intervention, serving as an active control condition.
+- **Waitlist (WL):** Waitlist control condition.
 
-SciMem (SM): Memory-game intervention, serving as an active control condition.
-
-Waitlist (WL): Waitlist control condition.
-
-Outcomes were assessed at baseline (T1) and following the four-week intervention period (T2). The analyses focused on perceived stress, measured using the Perceived Stress Questionnaire (PSQ-30), and depressive symptoms, measured using the Patient Health Questionnaire (PHQ-9).
+Outcomes were assessed at baseline (T1) and following the four-week intervention period (T2). The analyses focused on perceived stress, measured using the Perceived Stress Questionnaire (PSQ-30), and mood, measured using the Patient Health Questionnaire (PHQ-9).
 
 ## Repository Structure and File Descriptions
 
-1. Data Preprocessing (sosci_preprocessing_scismile.R)
+**1. Primary outcome: PSQ-30 (`R/psq30_analysis.R`)**
 
-Processes the raw SoSci Survey questionnaire export. The script applies participant eligibility and exclusion criteria, cleans the data, derives demographic variables, calculates PHQ-9 and PSQ-30 total scores at baseline and follow-up, and incorporates intervention group assignments and compliance information. It also performs quality checks and exports the processed dataset.
+Fits a linear mixed model of perceived stress, `PSQ ~ condition * time + Age + Sex`, with a random intercept for each participant (`nlme::lme`, REML). Baseline PSQ is not included in this model.
 
-3. Primary Outcome Analyses:
+The per-protocol sample includes randomized participants with no major event and at least 80% compliance.
 
-PHQ-9 (phq9_primary_analysis.R)
+The intention-to-treat sample includes every randomized participant who has both a T1 and a T2 score. That includes participants who had a major event during the study and participants whose app compliance was below 80%. Participants without a T2 score are not in this sample, so it is a complete-case intention-to-treat analysis.
 
-Conducts the statistical analyses of depressive symptoms measured using the PHQ-9. Analyses include mixed-effects models examining group-by-time differences, intention-to-treat and per-protocol analyses, sensitivity analyses, post-hoc comparisons and effect-size calculations.
+The same set of analyses is run in both samples: the condition × time interaction (Type II Wald chi-square), Holm-adjusted change within each group, the three pairwise differences in T2 − T1 change (SciSmile vs Waitlist, SciMem vs Waitlist, SciSmile vs SciMem) with 95% confidence intervals and Cohen's *d*, Holm-adjusted group differences at T1 and at T2, and an exploratory equal-weight contrast of the two apps versus waitlist.
 
-PSQ-30 (psq30_primary_analysis.R)
+The T2 ANCOVA is run on the per-protocol sample only. It predicts PSQ at T2 from condition, baseline PSQ, age, and sex.
 
-Conducts the corresponding statistical analyses of perceived stress measured using the PSQ-30. The script includes mixed-effects models, intention-to-treat and per-protocol analyses, sensitivity analyses, post-hoc comparisons and effect-size calculations.
+Results are printed in the console and written as tables to `output/psq30/`.
 
-4. Data Visualisation
+**2. Secondary outcome: PHQ-9 (`R/phq9_analysis.R`)**
 
-PHQ-9(phq9_plots.R)
+Fits the same form of mixed model for mood, `PHQ ~ condition * time + Age + Sex`, with a random intercept for each participant. Baseline PHQ is not included. The script uses the per-protocol sample only, defined as for the PSQ-30.
 
-Generates visualisations of PHQ-9 scores, including group-by-time interaction plots and boxplots. Figures are exported in PDF and high-resolution PNG formats.
+It tests the condition × time interaction, Holm-adjusted change in mood within each group, and the three pairwise differences in T2 − T1 change, with 95% confidence intervals and Cohen's *d*, and Holm-adjusted group differences at T1 and at T2.
 
-PSQ-30 (psq30_plots.R)
+Results are printed in the console and written as tables to `output/phq9/`.
 
-Generates corresponding visualisations of PSQ-30 scores, including group-by-time interaction plots and boxplots. Figures are exported in PDF and high-resolution PNG formats.
+**3. Participant file (`data/scismile_analysis.csv`)**
 
-# Data Availability
+Analysis-ready scores and sample flags for the 96 participants who completed both time points. This file is not part of the repository. Place it in `data/` before running the scripts.
+
+## Requirements
+
+R packages: `dplyr`, `tidyr`, `nlme`, `car`, `emmeans`.
+
+```r
+install.packages(c("dplyr", "tidyr", "nlme", "car", "emmeans"))
+```
+
+From this folder:
+
+```bash
+Rscript R/psq30_analysis.R
+Rscript R/phq9_analysis.R
+```
+
+## Data Availability
 
 No participant-level datasets or raw study data are included in this repository. The dataset supporting the findings of this study is not publicly available due to data protection and ethical considerations. However, it may be made available by the corresponding author upon reasonable request.
